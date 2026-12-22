@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有些急性子 · Joe-rq — 用 Agent 评测把行业经验变成可验证的系统</title>
+  <meta name="description" content="有些急性子（Joe-rq）的个人主页。医疗信息化 × 机械制造双背景，关注模型评测可信度、后训练与推理优化、Agent 约束与真实落地。">
+  <meta name="author" content="有些急性子">
+  <meta property="og:title" content="有些急性子 · Joe-rq · 个人主页">
+  <meta property="og:description" content="医疗信息化 × 机械制造双背景，用 Agent 评测把行业经验变成可验证的系统。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joe-rq.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b5c'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-text">有些急性子 <span class="brand-sub">/ Joe-rq</span></span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#projects">项目</a>
+        <a href="#background">经历</a>
+        <a href="#principles">原则</a>
+        <a href="#contact">联系</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section id="top" class="hero">
+      <div class="container">
+        <p class="eyebrow">有些急性子（Joe-rq）· 项目经理 · Agent 评测与系统实践</p>
+        <h1>医疗信息化 × 机械制造双背景，<br class="desktop-br">用 Agent 评测把行业经验变成<span class="accent">可验证的系统</span>。</h1>
+        <p class="lead">
+          3 年多医疗信息化一线交付（HIS / LIS / PACS / 医保），此前在机械制造现场做工业工程。在医院里，一次错误写入就是一次事故——所以做模型评测、后训练和 Agent 工具时，我习惯先问：这个分数怎么来的、换个口径还成立吗、出错了能不能拦住和回滚。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Joe-rq" target="_blank" rel="noopener noreferrer">GitHub @Joe-rq <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://huggingface.co/joe-q" target="_blank" rel="noopener noreferrer">Hugging Face joe-q <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="mailto:qrq-hit@foxmail.com">邮箱 qrq-hit@foxmail.com</a>
+        </div>
+        <dl class="hero-facts">
+          <div>
+            <dt>教育背景</dt>
+            <dd>哈工大 · 工业工程本科</dd>
+          </div>
+          <div>
+            <dt>行业现场</dt>
+            <dd>3 年多医疗信息化 · 机械制造 IE</dd>
+          </div>
+          <div>
+            <dt>公开原则</dt>
+            <dd>结论带口径 · 代码与记录可查</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 精选项目 -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <div>
+            <h2>精选项目</h2>
+            <p class="section-desc">以下均为个人公开作品（除特别标注的内部匿名实践外），源码、实验记录与复算方式可在 GitHub 直接核查。</p>
+          </div>
+        </div>
+
+        <!-- 1. 评测可信度 -->
+        <div class="project-group">
+          <div class="group-head">
+            <h3><span class="group-no">1.1</span> 评测可信度 <span class="group-question">—— 分数是怎么来的？</span></h3>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">iris-eval <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">只换一个答案抽取器，分数差 34 个百分点</p>
+              </div>
+              <p class="card-body">
+                同一批 100 道 GSM8K、同一个模型，生成文本一字未改：<code>strict-match</code> 得 64%，<code>flexible-extract</code> 得 98%——根因是模型用 <code>\boxed{}</code> 收尾而严格匹配只认 <code>####</code> 的确定性协议错配。仓库另附实证：LLM 评委会把流畅的瞎编判对。无需 API Key，<code>python3 replay.py</code> 一行离线复算。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>评测口径</li><li>离线复现</li><li>LLM Judge 偏差</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开仓库</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/MedMirror" target="_blank" rel="noopener noreferrer">MedMirror <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">预算受限、引文可回溯的模型呈现差异评测</p>
+              </div>
+              <p class="card-body">
+                固定 1 个合成病例 × 3 问法 × 3 模型 × 3 重复，受控采集 27 条基线原文 + 3 个追问结果（共 30 条试次，截断与零正文如实入库）。实现预算账本 reserve → settle/refund、崩溃恢复、逐字引文校验与 18 条自述来源三态查证；不输出未经专业复核的医学 Bias 结论。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>预算账本</li><li>有界追问</li><li>来源三态查证</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开仓库</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/MedMirror" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/clinic-agent-eval" target="_blank" rel="noopener noreferrer">clinic-agent-eval <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">给问诊 Agent 建一间可审计的 mock 诊室</p>
+              </div>
+              <p class="card-body">
+                公开评测 harness：同一会话引擎提供工具 API 与本地网页，服务端记录权威 trace 与提交时强制写入的病历快照；冻结加权 rubric（critical 门控 + 确定性评分）配双轴失效分类。4 个合成病例只用于证明 rubric 可达与回归，不作真实临床验证或排行榜。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>冻结 rubric</li><li>mock 诊室</li><li>4 个合成病例</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开 · MIT</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/clinic-agent-eval" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2. 后训练与推理优化 -->
+        <div class="project-group">
+          <div class="group-head">
+            <h3><span class="group-no">1.2</span> 后训练与推理优化 <span class="group-question">—— 收益是不是波动？</span></h3>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/ReJev" target="_blank" rel="noopener noreferrer">ReJev <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">轻量决策模型后训练，拒绝只挑最好的一次</p>
+              </div>
+              <p class="card-body">
+                基于 MiniCPM5-2B + LoRA 的决策模型受控后训练：训练 / 开发 / 校准 / 终评切分并做 family 隔离；旧留出集用于开发后不再充当终评，换用独立 test2（3,800 题、1,659 个 family）：底座 52.32% → 四 seed 均值 80.27%（SD 1.78pp）。第三方分布外考卷出现的严重退化一并保留。
+                <small class="note">注：此处为 S1 实验口径；仓库主 README 展示的是历史 1,892 题口径（51.11%→80.50%），两者数据集与评分协议不同，不作跨实验比较。</small>
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>MiniCPM5-2B</li><li>LoRA</li><li>4 seed 均值</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开 · MIT</span>
+                  <span class="links">
+                    <a class="text-link" href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" target="_blank" rel="noopener noreferrer">S1 记录</a>
+                    <a class="text-link" href="https://github.com/Joe-rq/ReJev" target="_blank" rel="noopener noreferrer">仓库</a>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer">unlimited-svg-cad <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">机械图纸矢量化：训练未过门槛，就把能力做在推理与检查上</p>
+              </div>
+              <p class="card-body">
+                机械 CAD 工程图进、可编辑 SVG / DXF 出的工作台。普通 LoRA 与 RFT 自蒸馏均未过质量门槛，转而做自适应 Best-of-N 推理选优、结构问题检查（重复线 / 缺口 / 错接）与 ezdxf 回读校验导出：36 张确认图线条 F1 0.9969、严重退化 0/36、早停降本 97.2%（冻结证据口径）。
+                <small class="note">注：当前能力来自推理时选优与工程化，非自训模型。</small>
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>CAD 矢量化</li><li>Best-of-N</li><li>结构检查</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开 · MIT</span>
+                  <span class="links">
+                    <a class="text-link" href="https://www.modelscope.cn/studios/joeqrq/usvg-cad-workbench" target="_blank" rel="noopener noreferrer">在线演示</a>
+                    <a class="text-link" href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer">仓库</a>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer">minicpm-infer-lab <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">国产加速卡推理优化：把真实收益和统计波动分开</p>
+              </div>
+              <p class="card-body">
+                在沐曦 C500 与天数 BI-V150 上定位并消除 MiniCPM5-2B 的两处 attention 瓶颈。16K 输入下同条件配对自测总吞吐：沐曦 C500 +5.95%（95% CI +5.40% ~ +6.51%）、天数 BI-V150 +46.4%；未达统计显著的 4K 结果如实标「未达统计证实」。无需 GPU，一条 Python 命令离线重算统计口径。
+                <small class="note">注：以上均为团队自测数字，非组委会复测成绩。</small>
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>推理吞吐</li><li>配对实验</li><li>离线复核</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开 · Apache-2.0</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3. Agent 约束与真实落地 -->
+        <div class="project-group">
+          <div class="group-head">
+            <h3><span class="group-no">1.3</span> Agent 约束与真实落地 <span class="group-question">—— 动作能不能控、有没有人真的在用？</span></h3>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">harness-lab <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">把需求、范围与证据链留在仓库里，而不是聊天记录里</p>
+              </div>
+              <p class="card-body">
+                可内嵌到已有仓库的 AI 研发治理模板：REQ 全生命周期管理，Review / QA / Ship 报告随 Git 落盘可审计；可选 PreToolUse Hook 在无活跃需求或范围越界时硬阻断写入。零第三方运行依赖，用本地安装器接入已有项目，不替换它的目录结构、技术栈或构建命令。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>Harness Engineering</li><li>范围门禁</li><li>零运行依赖</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">公开 · MIT</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4><a href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer">MediAppHub <span class="ext" aria-hidden="true">↗</span></a></h4>
+                <p class="card-claim">独立交付、有真实用户持续在用的信息科台账</p>
+              </div>
+              <p class="card-body">
+                医院多厂商系统的变更、接口文档、联系人和维保记录原本散落在表格与聊天工具里。我独立完成需求沟通、产品设计、开发与测试（19 张表、17 个 API、12 个服务、50+ 项测试），协助内网 Docker 部署并完成知识转移：1 家客户医院信息科 2 名用户持续使用，信息科能借助 AI 自主迭代，不依赖我长期维护。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>端到端交付</li><li>内网部署</li><li>知识转移</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge">源码公开 · PolyForm Shield 1.0</span>
+                  <a class="text-link" href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer">查看仓库</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-top">
+                <h4>高风险配置场景的人机边界</h4>
+                <p class="card-claim">主动砍掉「看起来更智能」、但不够可靠的视觉路线</p>
+              </div>
+              <p class="card-body">
+                比较浏览器自动化、AI 视觉操作与 API-first 三条路线后，因视觉与 UI 自动化可靠性达不到医疗配置要求，主动收敛为「AI 规划 + CLI 调用确定性 API 执行」。先在测试库验证，再在单个真实项目中有限范围生产使用：写入前由 AI 发起确认，人类终决后才执行，全程留痕、可审计、可回滚。
+              </p>
+              <div class="card-meta">
+                <ul class="tags" aria-label="技术标签">
+                  <li>路线取舍</li><li>Human in the Loop</li><li>有限生产使用</li>
+                </ul>
+                <div class="card-foot">
+                  <span class="badge badge-muted">内部实践 · 匿名公开</span>
+                  <span class="foot-hint">仅公开方法与边界</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 背景与行业纵深 -->
+    <section id="background" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <div>
+            <h2>行业背景与现场经验</h2>
+            <p class="section-desc">非计算机科班：从工厂产线到医院信息科，一直在处理「真实流程出错要付出代价」的问题。</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-label">教育与年限</div>
+            <div class="timeline-content">
+              <h3>工业工程本科 × 跨行业一线交付</h3>
+              <p>哈工大工业工程专业本科。5 年以上一线工作经历：先从事机械制造工业工程（生产排程、工时与产能分析、来图加工流程优化），后转入医疗信息化，从系统实施做到项目经理，负责 HIS / LIS / PACS / 医保相关模块的上线、接口联调、客户沟通与验收推进。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-label">数据质量审计</div>
+            <div class="timeline-content">
+              <h3>把国家医疗规范拆成可校验的结构化数据</h3>
+              <p>参与《全国医疗服务项目技术规范（2023 年版）》的结构化拆解（参与并负责部分批次，按工序 / 操作 / 流程岗等字段拆解）。独立承担批次质量审计：用 13 项机械检查结合多智能体语义复核，定位 55 个 ERROR 级系统性缺陷（复制粘贴拆分重复、跨工序污染等），编写分级修复脚本并产出审计报告与完整变更日志。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-label">组织 AI 赋能</div>
+            <div class="timeline-content">
+              <h3>不只自己用 AI，把它做成团队能接手的资产</h3>
+              <p>在所在医疗软件组织内推进 AI 赋能：设计从需求调研、课程培训到 Skill 交付、反馈迭代的闭环路径，把 SQL 编写、代码生成、文档与规范化办公等高频场景做成同事日常使用、部分已被二次迭代的 AI Skill。</p>
+              <p>参与团队知识库治理：基于现有 AI 知识库平台，设计四维标签体系（院区 / 知识类型 / 业务域 / 版本）、准入与更新机制，约束回答不得编造知识库未包含的信息，效果以响应时效和客户自助占比验证。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-label">培训与分享</div>
+            <div class="timeline-content">
+              <h3>面向不同受众重构表达</h3>
+              <p>完成 4 场外部培训与技术分享，受众包括国际通信设备企业研发测试团队、三甲医院信息科与财务团队（均未获公开授权，匿名表述）、开发者社区与哈工大校友产业沙龙。主题涵盖 AI-native 研发、Agent 与 Skill 工作流、企业 AI 落地与医疗数据安全。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作原则 -->
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <div>
+            <h2>工作原则</h2>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle">
+            <span class="principle-no">原则一</span>
+            <h3>先怀疑分数，再相信分数</h3>
+            <p>每个数字标注样本量、口径和证据强度；换一个抽取器、评委或测试集还成立，才算结论。</p>
+          </div>
+          <div class="principle">
+            <span class="principle-no">原则二</span>
+            <h3>能确定性解决的，不交给 LLM</h3>
+            <p>高风险写操作走确定性接口，AI 负责规划，人负责终决；确定性评分只认终态与权威事件，不采信 Agent 自述。人主导时人守关口（Human in the Loop），AI 主导时人做评审（AI in the Loop）——按任务风险决定人站在环内还是环外。</p>
+          </div>
+          <div class="principle">
+            <span class="principle-no">原则三</span>
+            <h3>失败结果和成功结果一样入库</h3>
+            <p>截断、零正文、分布外退化、未达统计显著、没过门槛的训练路线，都是证据，不是要藏起来的东西。</p>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <span class="stack-label">常用工具与底座</span>
+          <ul class="stack-list">
+            <li>Python</li><li>SQL</li><li>FastAPI</li><li>Docker</li><li>LoRA</li><li>lm-eval-harness</li><li>Claude Code / Codex</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <p class="footer-motto">我关心的不是 AI 能做出什么，而是我们凭什么相信它做对了。</p>
+      <ul class="contact-links" aria-label="联系方式">
+        <li><a href="mailto:qrq-hit@foxmail.com">邮箱</a></li>
+        <li><a href="https://github.com/Joe-rq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://huggingface.co/joe-q" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+      </ul>
+      <p class="copyright">© <span id="year">2026</span> 有些急性子 · 源码托管于 <a href="https://github.com/Joe-rq/joe-rq.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
