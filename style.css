@@ -297,6 +297,8 @@ html[data-theme="dark"] .theme-icon {
   border-radius: 3px;
   padding: 4px 11px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .motion-toggle:hover {
@@ -355,69 +357,23 @@ html[data-theme="dark"] .theme-icon {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.orbit-svg {
   width: 100%;
-  max-width: 380px;
-  height: auto;
-  overflow: visible;
 }
 
-.svg-hair {
-  stroke: var(--line-soft);
-  stroke-width: 1;
+.calib-scope {
+  position: relative;
+  width: 100%;
+  height: 296px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--paper-bright);
+  overflow: hidden;
 }
 
-.svg-dash-ring {
-  fill: none;
-  stroke: var(--line-soft);
-  stroke-width: 1;
-  stroke-dasharray: 3 6;
-}
-
-.ring-ink, .ring-jade, .ring-coral {
-  fill: none;
-  stroke-width: 8.5;
-  stroke-linecap: round;
-}
-
-.ring-ink { stroke: #1d4e4a; opacity: 0.88; }
-.ring-jade { stroke: #69c8bd; opacity: 0.9; }
-.ring-coral { stroke: #e9795f; opacity: 0.9; }
-
-html[data-theme="dark"] .ring-ink { stroke: #6a9b96; }
-
-.bead-coral { fill: #e9795f; stroke: var(--paper-bright); stroke-width: 2; }
-.bead-jade { fill: #69c8bd; stroke: var(--paper-bright); stroke-width: 2; }
-.bead-ink { fill: #1d4e4a; stroke: var(--paper-bright); stroke-width: 2; }
-
-.core-stroke {
-  stroke: #b94e35;
-  stroke-width: 1;
-}
-
-.orbit-spin {
-  transform-origin: 180px 145px;
-  animation: orbitSpin 46s linear infinite;
-}
-
-@keyframes orbitSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.svg-label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  fill: var(--muted);
-}
-
-.svg-sub {
-  font-family: var(--serif);
-  font-size: 11px;
-  fill: var(--faint);
+.calib-scope canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .banner-bar {
@@ -577,10 +533,6 @@ html[data-theme="dark"] .btn-solid {
 
 .ribbon:hover .ribbon-track,
 body.motion-paused .ribbon-track {
-  animation-play-state: paused;
-}
-
-body.motion-paused .orbit-spin {
   animation-play-state: paused;
 }
 
@@ -1643,8 +1595,9 @@ html[data-theme="dark"] .dark-band {
   .banner-art {
     order: -1;
   }
-  .orbit-svg {
-    max-width: 290px;
+  .calib-scope {
+    height: 240px;
+    max-width: 560px;
   }
   .row-item {
     grid-template-columns: 34px 1fr auto;
@@ -1731,14 +1684,18 @@ html[data-theme="dark"] .dark-band {
     margin-bottom: 10px;
   }
   .banner-role {
-    font-size: 11.5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .role-extra {
+    display: none;
   }
   .motion-toggle {
     font-size: 11px;
     padding: 3px 8px;
   }
-  .orbit-svg {
-    max-width: 250px;
+  .calib-scope {
+    height: 216px;
   }
   .banner-title-1,
   .banner-title-2 {
@@ -1871,7 +1828,6 @@ html[data-theme="dark"] .dark-band {
   html {
     scroll-behavior: auto;
   }
-  .orbit-spin,
   .ribbon-track {
     animation: none !important;
   }
