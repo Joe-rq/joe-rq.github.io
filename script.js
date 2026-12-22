@@ -11,12 +11,28 @@
     });
   }
 
+  // 动态效果暂停开关（轨道装置 + 跑马灯），纯渐进增强
+  var motionBtn = document.getElementById('motion-toggle');
+  if (motionBtn) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      document.body.classList.add('motion-paused');
+      motionBtn.textContent = '恢复动态';
+      motionBtn.setAttribute('aria-pressed', 'true');
+    }
+    motionBtn.addEventListener('click', function () {
+      var paused = document.body.classList.toggle('motion-paused');
+      motionBtn.textContent = paused ? '恢复动态' : '暂停动态';
+      motionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    });
+  }
+
   var yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 导航当前区块高亮（纯增强，禁用 JS 不影响任何内容与链接）
+  // 导航当前区块高亮
   if ('IntersectionObserver' in window) {
     var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[data-nav]'));
     var targets = links
