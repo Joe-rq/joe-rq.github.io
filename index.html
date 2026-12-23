@@ -10,6 +10,9 @@
   <meta property="og:description" content="医疗信息化 × 机械制造双背景，用 Agent 评测把行业经验变成可验证的系统。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joe-rq.github.io/">
+  <meta property="og:image" content="https://joe-rq.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://joe-rq.github.io/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314262b'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2369c8bd' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e9795f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,8 +41,8 @@
       </a>
       <nav class="site-nav" aria-label="页面导航">
         <a href="#projects" data-nav="projects">作品</a>
-        <a href="#models" data-nav="models">模型</a>
         <a href="#proof" data-nav="proof">分享与协作</a>
+        <a href="#models" data-nav="models">模型</a>
         <a href="#background" data-nav="background">经历</a>
         <a href="#principles" data-nav="principles">理念</a>
         <a href="#contact" data-nav="contact">联系</a>
@@ -57,7 +60,7 @@
         <div class="banner-frame">
           <div class="banner-inner">
             <div class="banner-top">
-              <span class="banner-role"><span class="coral-dot" aria-hidden="true"></span><span>有些急性子<span class="role-extra"> · 项目经理 × Agent 工程师</span></span></span>
+              <span class="banner-role"><span class="coral-dot" aria-hidden="true"></span><span>项目经理 × Agent 工程师</span></span>
               <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">暂停动态</button>
             </div>
 
@@ -79,8 +82,7 @@
           </div>
           <div class="banner-bar">
             <div class="banner-bar-left">
-              <span class="banner-bar-name">有些急性子</span>
-              <span class="banner-bar-meta">医疗信息化 × 机械制造</span>
+              <span class="banner-bar-meta">个人作品集 · 医疗信息化与工业工程背景</span>
             </div>
             <a class="banner-bar-link mono" href="https://github.com/Joe-rq" target="_blank" rel="noopener noreferrer">GitHub / Joe-rq ↗</a>
           </div>
@@ -93,7 +95,7 @@
           <div class="hero-lead-col">
             <p class="lead-strong">医疗信息化 × 机械制造双背景，用 Agent 评测把行业经验变成可验证的系统。</p>
             <p class="lead-sub">
-              以项目经理的现场直觉定义问题与权责边界，以 Agent 工程师的工程方法检验模型与智能体行为。把临床现场的零容错标准，编译为评测协议、校准实验与执行约束——推进求速，定论求据。
+              做项目经理时，我负责弄清需求边界、变更责任和上线验收；做 Agent 工程时，我把同样的追问写进代码与实验：指标怎么测出来的、训练收益是不是波动、高风险动作谁能拍板。
             </p>
             <div class="hero-actions">
               <a class="btn btn-solid" href="#projects">查看作品 <span aria-hidden="true">↗</span></a>
@@ -201,7 +203,7 @@
           <div class="grid-3">
             <!-- iris-eval -->
             <article class="card">
-              <a class="card-visual" href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer" aria-label="打开 iris-eval 仓库">
+              <a class="card-visual visual-term" href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer" aria-label="打开 iris-eval 仓库">
                 <div class="term">
                   <div class="term-bar"><span></span><span></span><span></span><em>replay.py · 离线复算</em></div>
                   <pre>$ python3 replay.py
@@ -211,12 +213,12 @@ strict-match      64.0%  (n=100)
 flexible-extract  98.0%  (n=100)
 ---------------------------
 <b>差值              34.0   个百分点</b></pre>
-                </div></span>
+                </div>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>01 — EVAL</span><span class="lic">公开仓库</span></div>
                 <h4><a href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">iris-eval <span class="arr" aria-hidden="true">↗</span></a></h4>
-                <p class="claim">解码指标幻觉：测量偏差如何伪造能力差距</p>
+                <p class="claim">同一批模型输出，为何差出 34 个百分点？</p>
                 <p class="card-body">
                   保持模型与生成文本完全不变，仅切换答案抽取协议，分数即从 64% 跃升至 98%——根因是格式协议错配，而非模型能力变化。配套 LLM 评委流畅度偏差实验，零 API Key 即可离线复算与查看误判原文。
                 </p>
@@ -252,7 +254,7 @@ flexible-extract  98.0%  (n=100)
                   </g>
                   <rect x="18" y="188" width="364" height="40" rx="6" class="bar-soft"/>
                   <text x="200" y="212" text-anchor="middle" class="nt-sm">27 基线 + 3 追问 · 截断与零正文同样入库</text>
-                </svg></span>
+                </svg>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>02 — EVAL</span><span class="lic">公开仓库</span></div>
@@ -288,7 +290,7 @@ flexible-extract  98.0%  (n=100)
                   <text x="338" y="123" text-anchor="middle" class="nt">病历快照</text>
                   <rect x="18" y="172" width="364" height="48" rx="8" class="bar-ac"/>
                   <text x="200" y="201" text-anchor="middle" class="nt">冻结加权 Rubric · Critical 门控 + 确定性评分</text>
-                </svg></span>
+                </svg>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>03 — EVAL</span><span class="lic">MIT</span></div>
@@ -315,15 +317,17 @@ flexible-extract  98.0%  (n=100)
           <div class="grid-3">
             <!-- ReJev -->
             <article class="card">
-              <a class="card-visual visual-img" href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" target="_blank" rel="noopener noreferrer" aria-label="查看 ReJev S1 实验记录">
-                <img src="assets/rejev-seed-stability.png" alt="ReJev S1 独立 test2 四随机种子准确率与配对置信区间图" width="1200" height="458"></span>
+              <a class="card-visual visual-img" data-caption="ReJev S1 独立 test2 四随机种子准确率与配对置信区间图" data-repo="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" target="_blank" rel="noopener noreferrer" aria-label="查看 ReJev S1 实验记录">
+                <img src="assets/rejev-seed-stability.png" alt="ReJev S1 独立 test2 四随机种子准确率与配对置信区间图" width="1200" height="458">
+              
+                <span class="zoom-bar">实验原图 · 点击放大查看 <span aria-hidden="true">⤢</span></span>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>04 — POST-TRAIN</span><span class="lic">MIT</span></div>
                 <h4><a href="https://github.com/Joe-rq/ReJev" target="_blank" rel="noopener noreferrer">ReJev <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">多随机种子后训练：在方差中确认真实增益</p>
                 <p class="card-body">
-                  基于 MiniCPM5-2B 的 LoRA 决策模型后训练：训练—开发—校准—终评严格切分并做族级防泄漏隔离；独立 test2 3,800 题四 seed 均值 80.27%（SD 1.78pp），分布外退化如实公开。
+                  基于 MiniCPM5-2B 的 LoRA 决策模型后训练：训练—开发—校准—终评严格切分并做族级防泄漏隔离。独立 test2（3,800 题）上，底座准确率 52.32%，四 seed 均值 80.27%（SD 1.78pp）。S1 未设分布外测试臂；历史实验中的分布外退化记录同样保留在公开仓库。
                   <small class="note">注：上图含历史单次对照（hist）；主结论以四 seed 均值口径为准（点「S1 记录」核查）。主 README 为历史 1,892 题口径，不作跨实验比较。</small>
                 </p>
                 <div class="card-foot">
@@ -338,15 +342,17 @@ flexible-extract  98.0%  (n=100)
 
             <!-- unlimited-svg-cad -->
             <article class="card">
-              <a class="card-visual visual-img" href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer" aria-label="打开 unlimited-svg-cad 仓库">
+              <a class="card-visual visual-img" data-caption="机械工程原图与模型生成 SVG 并排对比图" data-repo="https://github.com/Joe-rq/unlimited-svg-cad" href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer" aria-label="打开 unlimited-svg-cad 仓库">
                 <img src="assets/cad-compare.png" alt="机械工程原图与模型生成 SVG 并排对比图" width="2034" height="700">
+              
+                <span class="zoom-bar">实验原图 · 点击放大查看 <span aria-hidden="true">⤢</span></span>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>05 — CAD / INFER</span><span class="lic">MIT</span></div>
                 <h4><a href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer">unlimited-svg-cad <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">训练未跨门槛时，转向推理选优与几何校验</p>
                 <p class="card-body">
-                  机械 CAD 工程图矢量化工作台：原图进、可编辑 SVG / DXF 出。监督微调与自蒸馏未达质量门槛后，构建自适应 Best-of-N 推理选优与几何结构检查，辅以独立 DXF 回读验证（36 确认图 F1 0.9969、严重退化 0/36）。
+                  机械工程图进、可编辑 SVG / DXF 出的矢量化工作台。监督微调与自蒸馏未达质量门槛后，改用自适应 Best-of-N 推理选优——36 张确认图平均渲染 F1 0.9969、严重退化 0/36；另配几何结构检查与 DXF 导出回读验证。
                   <small class="note">注：能力来自推理选优与工程化，非自训模型。附 <a href="https://www.modelscope.cn/studios/joeqrq/usvg-cad-workbench" target="_blank" rel="noopener noreferrer">在线演示 ↗</a></small>
                 </p>
                 <div class="card-foot">
@@ -358,15 +364,17 @@ flexible-extract  98.0%  (n=100)
 
             <!-- minicpm-infer-lab -->
             <article class="card">
-              <a class="card-visual visual-img" href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 minicpm-infer-lab 仓库">
-                <img src="assets/infer-throughput-paired.png" alt="国产加速卡原版与补丁在 4K 和 16K 下的 A/B 配对吞吐柱状图" width="1425" height="510"></span>
+              <a class="card-visual visual-img" data-caption="国产加速卡原版与补丁在 4K 和 16K 下的 A/B 配对吞吐柱状图" data-repo="https://github.com/Joe-rq/minicpm-infer-lab" href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 minicpm-infer-lab 仓库">
+                <img src="assets/infer-throughput-paired.png" alt="国产加速卡原版与补丁在 4K 和 16K 下的 A/B 配对吞吐柱状图" width="1425" height="510">
+              
+                <span class="zoom-bar">实验原图 · 点击放大查看 <span aria-hidden="true">⤢</span></span>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>06 — INFERENCE</span><span class="lic">Apache-2.0</span></div>
                 <h4><a href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer">minicpm-infer-lab <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">国产异构算力优化：剥离噪声，定位瓶颈</p>
                 <p class="card-body">
-                  在沐曦 C500 与天数 BI-V150 上消除 MiniCPM5-2B 两处 Attention 瓶颈。同条件交错配对自测 16K 总吞吐提升 +5.95%（沐曦 95% CI +5.40%~+6.51%）与 +46.4%（天数）；未达统计显著的 4K 结果如实声明，统计口径可离线重算。
+                  在沐曦 C500 与天数 BI-V150 上消除 MiniCPM5-2B 两处 Attention 瓶颈。16K 输入自测吞吐：沐曦 +5.95%（交错配对，95% CI +5.40%~+6.51%），天数 +46.4%（同窗口对照）。两平台统计方法不同；沐曦 4K 增益未达统计证实。
                   <small class="note">注：图中为各配对臂吞吐示意，汇总数字为报告口径团队自测结果，非组委会复测成绩。</small>
                 </p>
                 <div class="card-foot">
@@ -387,7 +395,7 @@ flexible-extract  98.0%  (n=100)
           <div class="grid-3">
             <!-- harness-lab -->
             <article class="card">
-              <a class="card-visual" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 harness-lab 仓库">
+              <a class="card-visual visual-term" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 harness-lab 仓库">
                 <div class="term">
                   <div class="term-bar"><span></span><span></span><span></span><em>harness · REQ 生命周期</em></div>
                   <pre>$ npm run req:status -- --id REQ-2026-900
@@ -396,7 +404,7 @@ Title: Example status filter for a list page
 Status: <b class="ok">completed</b>
 Phase: ship
 File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
-                </div></span>
+                </div>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>07 — HARNESS</span><span class="lic">MIT</span></div>
@@ -435,7 +443,7 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
                   <text x="330" y="155" text-anchor="middle" class="nt-sm">合同与维保提醒</text>
                   <rect x="144" y="184" width="112" height="36" rx="6" class="nd"/>
                   <text x="200" y="207" text-anchor="middle" class="nt-sm">运维知识库</text>
-                </svg></span>
+                </svg>
               </a>
               <div class="card-inner">
                 <div class="card-top mono"><span>08 — DELIVERY</span><span class="lic">PolyForm Shield</span></div>
@@ -473,7 +481,7 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
                   <text x="277" y="175" text-anchor="middle" class="nt">AI 规划 + CLI 确定性执行</text>
                   <rect x="172" y="202" width="210" height="32" rx="6" class="bar-ac"/>
                   <text x="277" y="223" text-anchor="middle" class="nt-sm">模型发起确认 · 人类终决写入</text>
-                </svg></span>
+                </svg>
               </div>
               <div class="card-inner">
                 <div class="card-top mono"><span>09 — FIELD PILOT</span><span class="lic">内部 · 匿名</span></div>
@@ -615,7 +623,7 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
             <div class="row-main">
               <h3>EduAssistant <span class="tag-inline mono">Python</span></h3>
             </div>
-            <p class="row-desc">教育垂直智能体：将教学设计领域知识编译为确定性工具，构建 L1 规则 / L2 模式 / L3 生成三层执行架构。</p>
+            <p class="row-desc">教育垂直智能体：将教学设计领域知识沉淀为确定性工具，构建 L1 规则 / L2 模式 / L3 生成三层执行架构。</p>
             <div class="row-links">
               <a class="text-link" href="https://github.com/Joe-rq/EduAssistant" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
             </div>
@@ -651,7 +659,11 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
             <span class="field-label mono">01 / 教育与年限</span>
             <div class="field-content">
               <h3>工业工程底座与跨行业一线交付</h3>
-              <p>哈工大工业工程专业本科，5 年以上一线工作经历。早期在机械制造现场负责生产排程、工时与产能分析及来图加工流程优化，后转入医疗信息化，历经系统实施至项目经理，统筹 HIS / LIS / PACS / 医保模块的接口联调、上线与验收交付。</p>
+              <p>哈工大工业工程专业本科（2016—2020），5 年以上一线工作经历，横跨机械制造与医疗信息化两个现场：</p>
+              <ul class="exp-list">
+                <li><span class="exp-when mono">2023 起 · 医疗信息化（单位匿名）</span><span class="exp-what">从系统实施工程师做到项目经理：负责 HIS / LIS / PACS / 医保模块的接口联调、上线与验收，统筹客户、研发与第三方推进现场问题闭环。</span></li>
+                <li><span class="exp-when mono">2021—2022 · 机械制造（单位匿名）</span><span class="exp-what">工业工程师（IE）：负责生产排程、工时与产能分析、现场布局与来图加工流程优化，主导某精密设备外框架加工流程改进，单件加工周期缩短 8%。</span></li>
+              </ul>
             </div>
           </div>
 
@@ -714,7 +726,7 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
             <div class="principle">
               <span class="principle-no mono">04 / 交接 · 边界</span>
               <h3>好的交付，<br>允许别人接得住。</h3>
-              <p>失败、截断与退化与成功结果一样入库；需求状态与部署知识随仓库流转。衡量系统的标准，不是它多依赖作者，而是离开作者后还能否稳健运转。</p>
+              <p>成功、失败、截断与退化，都与正面结果一样入库；需求状态与部署知识随仓库流转。衡量系统的标准，不是它多依赖作者，而是离开作者后还能否稳健运转。</p>
             </div>
           </div>
 
@@ -751,6 +763,17 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
       </footer>
     </div>
   </main>
+
+  <dialog id="img-dialog" class="lightbox" aria-labelledby="lightbox-cap">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="关闭大图">×</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <p id="lightbox-cap"></p>
+        <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer">打开来源页面核查 ↗</a>
+      </div>
+    </div>
+  </dialog>
 
   <script src="script.js" defer></script>
 </body>
