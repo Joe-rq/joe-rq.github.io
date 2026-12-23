@@ -52,6 +52,9 @@
         var r = targets[i].el.getBoundingClientRect();
         if (r.top <= lineY) activeId = targets[i].el.id;
       }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        activeId = targets[targets.length - 1].el.id;
+      }
       targets.forEach(function (t) {
         var on = t.el.id === activeId;
         t.a.classList.toggle('active', on);
@@ -88,7 +91,8 @@ function initLightbox() {
       var src = innerImg ? innerImg.getAttribute('src') : '';
       imgEl.src = src;
       imgEl.alt = innerImg ? innerImg.alt : '';
-      capEl.textContent = trigger.getAttribute('data-caption') || '';
+      var capText = document.getElementById('lightbox-cap-text');
+      if (capText) capText.textContent = trigger.getAttribute('data-caption') || '';
       linkEl.href = trigger.getAttribute('data-repo') || trigger.getAttribute('href');
       dialog.showModal();
     });

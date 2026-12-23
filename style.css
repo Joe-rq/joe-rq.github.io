@@ -1439,6 +1439,15 @@ html[data-theme="dark"] .claim {
   margin: 0;
   font-size: 13.5px;
   color: #14262b;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lightbox-tip {
+  display: none;
+  font-size: 11.5px;
+  color: #55676b;
 }
 
 .lightbox-bar a {
@@ -1659,6 +1668,21 @@ html[data-theme="dark"] .dark-band {
 
 .footer-bottom a:hover {
   color: #f09276;
+}
+
+@media (max-width: 680px) {
+  .lightbox-inner {
+    max-height: 86vh;
+    overflow: auto;
+  }
+  .lightbox img {
+    width: 160vw;
+    max-width: none;
+    max-height: none;
+  }
+  .lightbox-tip {
+    display: block;
+  }
 }
 
 /* 响应式 */
