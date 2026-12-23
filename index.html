@@ -201,9 +201,8 @@
             <h3><span class="mono group-idx">01</span>评测可信度 <span class="mono group-en">EVALUATION</span></h3>
             <p class="group-q">先校准测量工具，再讨论模型能力</p>
           </div>
-          <div class="grid-3">
-            <!-- iris-eval -->
-            <article class="card">
+          <div class="group-showcase">
+<article class="card card-featured">
               <a class="card-visual visual-term" href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer" aria-label="打开 iris-eval 仓库">
                 <div class="term">
                   <div class="term-bar"><span></span><span></span><span></span><em>replay.py · 离线复算</em></div>
@@ -220,9 +219,12 @@ flexible-extract  98.0%  (n=100)
                 <div class="card-top mono"><span>01 — EVAL</span><span class="lic">公开仓库</span></div>
                 <h4><a href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">iris-eval <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">同一批模型输出，为何差出 34 个百分点？</p>
-                <p class="card-body">
-                  保持模型与生成文本完全不变，仅切换答案抽取协议，分数即从 64% 跃升至 98%——根因是格式协议错配，而非模型能力变化。配套 LLM 评委流畅度偏差实验，零 API Key 即可离线复算与查看误判原文。
-                </p>
+                <dl class="spec-list">
+                  <div class="spec-row"><dt>问题</dt><dd>分数不达标，是模型能力不够还是评分尺子量错了？需要把「模型输出」与「抽取协议」拆开做单变量对照。</dd></div>
+                  <div class="spec-row"><dt>职责</dt><dd>个人公开实验（大模型课程实践延伸）。固定同一批生成文本、只切换答案抽取协议做对照，另配 LLM 评委流畅度偏差实验，并把复算脚本与误判原文整理成零 API Key 可跑的公开仓库。</dd></div>
+                  <div class="spec-row"><dt>结果</dt><dd>GSM8K 100 题上，严格匹配 <strong>64.0%</strong>、宽松抽取 <strong>98.0%</strong>，相差 <strong>34.0 个百分点</strong>——格式协议错配足以被误判为模型能力短板。</dd></div>
+                  <div class="spec-row spec-ev"><dt>证据</dt><dd><a href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">公开仓库与离线复算脚本 ↗</a>：含 strict / flexible 对照与 LLM 评委偏差实验，可本地复算并查看误判原文。</dd></div>
+                </dl>
                 <div class="card-foot">
                   <ul class="tags"><li>测量效度</li><li>离线复现</li></ul>
                   <a class="text-link" href="https://github.com/Joe-rq/iris-eval" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
@@ -230,8 +232,8 @@ flexible-extract  98.0%  (n=100)
               </div>
             </article>
 
-            <!-- MedMirror -->
-            <article class="card">
+            <div class="compact-grid">
+<article class="card card-compact">
               <a class="card-visual visual-paper" href="https://github.com/Joe-rq/MedMirror" target="_blank" rel="noopener noreferrer" aria-label="打开 MedMirror 仓库">
                 <svg viewBox="0 0 400 250" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
                   <text x="18" y="26" class="svg-kicker">受控评测管线 · 预算与溯源</text>
@@ -271,8 +273,7 @@ flexible-extract  98.0%  (n=100)
               </div>
             </article>
 
-            <!-- clinic-agent-eval -->
-            <article class="card">
+<article class="card card-compact">
               <a class="card-visual visual-paper" href="https://github.com/Joe-rq/clinic-agent-eval" target="_blank" rel="noopener noreferrer" aria-label="打开 clinic-agent-eval 仓库">
                 <svg viewBox="0 0 400 250" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
                   <text x="18" y="26" class="svg-kicker">双端诊室 · 权威状态与冻结评分</text>
@@ -306,6 +307,7 @@ flexible-extract  98.0%  (n=100)
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
 
@@ -315,9 +317,8 @@ flexible-extract  98.0%  (n=100)
             <h3><span class="mono group-idx">02</span>后训练与推理优化 <span class="mono group-en">TRAINING &amp; INFERENCE</span></h3>
             <p class="group-q">把真实收益与统计波动剥离开来</p>
           </div>
-          <div class="grid-3">
-            <!-- ReJev -->
-            <article class="card">
+          <div class="group-showcase">
+<article class="card card-featured">
               <a class="card-visual visual-img" data-caption="ReJev S1 独立 test2 四随机种子准确率与配对置信区间图" data-repo="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" target="_blank" rel="noopener noreferrer" aria-label="查看 ReJev S1 实验记录">
                 <img src="assets/rejev-seed-stability.png" alt="ReJev S1 独立 test2 四随机种子准确率与配对置信区间图" width="1200" height="458">
               
@@ -327,10 +328,14 @@ flexible-extract  98.0%  (n=100)
                 <div class="card-top mono"><span>04 — POST-TRAIN</span><span class="lic">MIT</span></div>
                 <h4><a href="https://github.com/Joe-rq/ReJev" target="_blank" rel="noopener noreferrer">ReJev <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">多随机种子后训练：在方差中确认真实增益</p>
-                <p class="card-body">
-                  基于 MiniCPM5-2B 的 LoRA 决策模型后训练：训练—开发—校准—终评严格切分并做族级防泄漏隔离。独立 test2（3,800 题）上，底座准确率 52.32%，四 seed 均值 80.27%（SD 1.78pp）。S1 未设分布外测试臂；历史实验中的分布外退化记录同样保留在公开仓库。
-                  <small class="note">注：上图含历史单次对照（hist）；主结论以四 seed 均值口径为准（点「S1 记录」核查）。主 README 为历史 1,892 题口径，不作跨实验比较。</small>
-                </p>
+                <dl class="spec-list">
+                  <div class="spec-row"><dt>问题</dt><dd>后训练单次涨点，究竟是稳定增益还是随机种子运气？训练与测试数据若发生泄漏，还会让指标虚高。</dd></div>
+                  <div class="spec-row"><dt>职责</dt><dd>独立推进、AI 辅助实现。设计训练 / 开发 / 校准 / 终评四段切分与 family 级防泄漏隔离；用 4 个随机种子汇报均值与波动而非单次最优，并同步公开分布外退化与历史口径差异。</dd></div>
+                  <div class="spec-row"><dt>结果</dt><dd>独立 test2（3,800 题）上，底座 <strong>52.32%</strong> → 四 seed 均值 <strong>80.27%</strong>（样本 SD 1.78pp）。
+                    <small class="note">注：上图含历史单次对照（hist）；主结论以四 seed 均值口径为准。S1 未设分布外测试臂；主 README 为历史 1,892 题口径，不作跨实验比较。</small>
+                  </dd></div>
+                  <div class="spec-row spec-ev"><dt>证据</dt><dd><a href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp008-s1-multiseed" target="_blank" rel="noopener noreferrer">S1 四 seed 实验记录 ↗</a> 与 <a href="https://github.com/Joe-rq/ReJev/tree/main/docs/experiments/exp007-ood-exam" target="_blank" rel="noopener noreferrer">分布外退化实验记录 ↗</a> 均公开可查。</dd></div>
+                </dl>
                 <div class="card-foot">
                   <ul class="tags"><li>LoRA</li><li>防泄漏切分</li></ul>
                   <span class="links">
@@ -341,8 +346,8 @@ flexible-extract  98.0%  (n=100)
               </div>
             </article>
 
-            <!-- unlimited-svg-cad -->
-            <article class="card">
+            <div class="compact-grid">
+<article class="card card-compact">
               <a class="card-visual visual-img" data-caption="机械工程原图与模型生成 SVG 并排对比图" data-repo="https://github.com/Joe-rq/unlimited-svg-cad" href="https://github.com/Joe-rq/unlimited-svg-cad" target="_blank" rel="noopener noreferrer" aria-label="打开 unlimited-svg-cad 仓库">
                 <img src="assets/cad-compare.png" alt="机械工程原图与模型生成 SVG 并排对比图" width="2034" height="700">
               
@@ -363,8 +368,7 @@ flexible-extract  98.0%  (n=100)
               </div>
             </article>
 
-            <!-- minicpm-infer-lab -->
-            <article class="card">
+<article class="card card-compact">
               <a class="card-visual visual-img" data-caption="国产加速卡原版与补丁在 4K 和 16K 下的 A/B 配对吞吐柱状图" data-repo="https://github.com/Joe-rq/minicpm-infer-lab" href="https://github.com/Joe-rq/minicpm-infer-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 minicpm-infer-lab 仓库">
                 <img src="assets/infer-throughput-paired.png" alt="沐曦 C500 加速卡原版与补丁在 4K 和 16K 下的 A/B 配对吞吐柱状图" width="1425" height="510">
               
@@ -384,6 +388,7 @@ flexible-extract  98.0%  (n=100)
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
 
@@ -393,36 +398,8 @@ flexible-extract  98.0%  (n=100)
             <h3><span class="mono group-idx">03</span>Agent 约束与真实落地 <span class="mono group-en">HARNESS &amp; ADOPTION</span></h3>
             <p class="group-q">让行动受控，让系统能被别人接得住</p>
           </div>
-          <div class="grid-3">
-            <!-- harness-lab -->
-            <article class="card">
-              <a class="card-visual visual-term" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 harness-lab 仓库">
-                <div class="term">
-                  <div class="term-bar"><span></span><span></span><span></span><em>harness · REQ 生命周期</em></div>
-                  <pre>$ npm run req:status -- --id REQ-2026-900
-REQ: REQ-2026-900
-Title: Example status filter for a list page
-Status: <b class="ok">completed</b>
-Phase: ship
-File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
-                </div>
-              </a>
-              <div class="card-inner">
-                <div class="card-top mono"><span>07 — HARNESS</span><span class="lic">MIT</span></div>
-                <h4><a href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">harness-lab <span class="arr" aria-hidden="true">↗</span></a></h4>
-                <p class="claim">将工程纪律固化为仓库底层的协作协议</p>
-                <p class="card-body">
-                  面向 AI 编程的研发治理框架：需求全生命周期追踪，Review / QA / Ship 报告随 Git 落盘审计，可选 PreToolUse 钩子对无活跃需求或越界写入实施硬阻断。零第三方运行依赖嵌入既有项目，不侵入原有技术栈。
-                </p>
-                <div class="card-foot">
-                  <ul class="tags"><li>范围门禁</li><li>状态持久化</li></ul>
-                  <a class="text-link" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- MediAppHub -->
-            <article class="card">
+          <div class="group-showcase">
+<article class="card card-featured">
               <a class="card-visual visual-paper" href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer" aria-label="打开 MediAppHub 仓库">
                 <svg viewBox="0 0 400 250" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
                   <text x="18" y="26" class="svg-kicker">领域模型拓扑 · 统一可追溯台账</text>
@@ -447,12 +424,17 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
                 </svg>
               </a>
               <div class="card-inner">
-                <div class="card-top mono"><span>08 — DELIVERY</span><span class="lic">PolyForm Shield</span></div>
+                <div class="card-top mono"><span>07 — DELIVERY</span><span class="lic">PolyForm Shield</span></div>
                 <h4><a href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer">MediAppHub <span class="arr" aria-hidden="true">↗</span></a></h4>
                 <p class="claim">医院信息资产的端到端独立交付样本</p>
-                <p class="card-body">
-                  源于客户医院信息科真实诉求，独立完成从需求诊断、产品设计到开发测试（19 表、17 API、50+ 项测试）、内网 Docker 部署与知识转移的全链路交付——目标是使用方的自主演进，而非对开发者的持续依赖。
-                </p>
+                <dl class="spec-list">
+                  <div class="spec-row"><dt>问题</dt><dd>客户医院信息科要同时管理多厂商业务系统，重大变更、接口文档与联系人散落在表格和聊天记录中，缺少统一可追溯的台账。</dd></div>
+                  <div class="spec-row"><dt>职责</dt><dd>独立完成需求诊断与范围收敛（聚焦统一可追溯台账，不做大而全运维平台）、产品设计与全栈开发，并协助内网 Docker 部署与知识转移。</dd></div>
+                  <div class="spec-row"><dt>结果</dt><dd><strong>19 张表、17 个 API、12 个服务、50+ 项测试</strong>；自 2026-06 起在 1 家客户医院信息科由 2 名用户持续使用，交接后由使用方借助 AI 自主迭代。
+                    <small class="note">注：代码与测试规模可在公开仓库核查；使用人数与反馈为本人匿名记录，不公开客户名称与部署截图。</small>
+                  </dd></div>
+                  <div class="spec-row spec-ev"><dt>证据</dt><dd><a href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer">公开仓库与需求记录 ↗</a>：代码结构、测试与需求交付记录均可核查（PolyForm Shield 源码公开）。</dd></div>
+                </dl>
                 <div class="card-foot">
                   <ul class="tags"><li>全生命周期</li><li>知识转移</li></ul>
                   <a class="text-link" href="https://github.com/Joe-rq/MediAppHub" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
@@ -460,8 +442,34 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
               </div>
             </article>
 
-            <!-- 匿名试点 -->
-            <article class="card card-anon">
+            <div class="compact-grid">
+<article class="card card-compact">
+              <a class="card-visual visual-term" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer" aria-label="打开 harness-lab 仓库">
+                <div class="term">
+                  <div class="term-bar"><span></span><span></span><span></span><em>harness · REQ 生命周期</em></div>
+                  <pre>$ npm run req:status -- --id REQ-2026-900
+REQ: REQ-2026-900
+Title: Example status filter for a list page
+Status: <b class="ok">completed</b>
+Phase: ship
+File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
+                </div>
+              </a>
+              <div class="card-inner">
+                <div class="card-top mono"><span>08 — HARNESS</span><span class="lic">MIT</span></div>
+                <h4><a href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">harness-lab <span class="arr" aria-hidden="true">↗</span></a></h4>
+                <p class="claim">将工程纪律固化为仓库底层的协作协议</p>
+                <p class="card-body">
+                  面向 AI 编程的研发治理框架：需求全生命周期追踪，Review / QA / Ship 报告随 Git 落盘审计，可选 PreToolUse 钩子对无活跃需求或越界写入实施硬阻断。零第三方运行依赖嵌入既有项目，不侵入原有技术栈。
+                </p>
+                <div class="card-foot">
+                  <ul class="tags"><li>范围门禁</li><li>状态持久化</li></ul>
+                  <a class="text-link" href="https://github.com/Joe-rq/harness-lab" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+
+<article class="card card-anon card-compact">
               <div class="card-visual visual-paper">
                 <svg viewBox="0 0 400 250" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
                   <text x="18" y="26" class="svg-kicker">路线收敛决策 · 基于可靠性证据的取舍</text>
@@ -497,6 +505,7 @@ File: requirements/completed/REQ-2026-900-example-status-filter.md</pre>
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </div>
