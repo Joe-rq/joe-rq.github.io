@@ -1840,8 +1840,16 @@ html[data-theme="dark"] .dark-band {
   .lead-strong {
     font-size: 16.5px;
   }
+  .hero-actions {
+    gap: 10px;
+  }
   .hero-actions .btn-solid {
     width: 100%;
+  }
+  .hero-actions .btn-line,
+  .hero-actions .btn-text {
+    padding: 9px 14px;
+    font-size: 13.5px;
   }
   .kpi-band {
     grid-template-columns: 1fr;
