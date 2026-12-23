@@ -52,8 +52,10 @@
         var r = targets[i].el.getBoundingClientRect();
         if (r.top <= lineY) activeId = targets[i].el.id;
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        activeId = targets[targets.length - 1].el.id;
+      var lastEl = targets[targets.length - 1].el;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80 ||
+          lastEl.getBoundingClientRect().top <= window.innerHeight * 0.5) {
+        activeId = lastEl.id;
       }
       targets.forEach(function (t) {
         var on = t.el.id === activeId;
